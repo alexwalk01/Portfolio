@@ -1,0 +1,357 @@
+---
+---
+
+<section class="hero" id="hero">
+  <!-- Animated background grid -->
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <!-- Glow blobs -->
+  <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+  <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+
+  <div class="container hero__content">
+    <div class="hero__badge">
+      <span class="hero__badge-dot"></span>
+      Disponible para nuevos proyectos
+    </div>
+
+    <h1 class="hero__name">
+      José Alejandro<br />
+      <span class="gradient-text">Díaz Gómez</span>
+    </h1>
+
+    <div class="hero__role">
+      <span class="hero__role-prefix">&gt;_</span>
+      <span class="hero__role-text" id="typed-role">Fullstack Developer</span>
+      <span class="hero__cursor">|</span>
+    </div>
+
+    <p class="hero__bio">
+      Construyo <strong>experiencias digitales completas</strong> — desde interfaces fluidas hasta APIs robustas.
+      <br />Chiapas, México 🇲🇽 · Apasionado por resolver problemas reales con código.
+    </p>
+
+    <div class="hero__actions">
+      <a href="#projects" class="btn btn--primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/><path d="M12 17v4"/></svg>
+        Ver proyectos
+      </a>
+      <a href="#contact" class="btn btn--outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        Contactar
+      </a>
+    </div>
+
+    <div class="hero__socials">
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12Z"/></svg>
+      </a>
+      <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="hero__social-link" aria-label="LinkedIn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+      <a href="mailto:diazlyanno@gmail.com" class="hero__social-link" aria-label="Email">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <div class="hero__scroll-mouse">
+        <div class="hero__scroll-dot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Typewriter effect
+  const roles = ['Fullstack Developer', 'React & Next.js Dev', 'Node.js Engineer', 'Mobile Dev · Flutter'];
+  let currentRole = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const typedEl = document.getElementById('typed-role');
+
+  function typeWriter() {
+    if (!typedEl) return;
+    const current = roles[currentRole];
+
+    if (isDeleting) {
+      typedEl.textContent = current.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typedEl.textContent = current.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    if (!isDeleting && charIndex === current.length) {
+      setTimeout(() => { isDeleting = true; }, 2200);
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      currentRole = (currentRole + 1) % roles.length;
+    }
+
+    const speed = isDeleting ? 60 : 100;
+    setTimeout(typeWriter, speed);
+  }
+
+  setTimeout(typeWriter, 1000);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6rem 0 4rem;
+  }
+
+  /* Grid background */
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  /* Glow blobs */
+  .hero__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero__blob--1 {
+    width: 600px;
+    height: 600px;
+    background: rgba(99, 102, 241, 0.15);
+    top: -100px;
+    right: -100px;
+    animation-delay: 0s;
+  }
+
+  .hero__blob--2 {
+    width: 400px;
+    height: 400px;
+    background: rgba(167, 139, 250, 0.1);
+    bottom: -80px;
+    left: -100px;
+    animation-delay: 4s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  .hero__badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 8px #10b981; }
+    50% { opacity: 0.6; box-shadow: 0 0 16px #10b981; }
+  }
+
+  .hero__name {
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.25rem;
+    animation: slideUp 0.8s ease 0.2s both;
+  }
+
+  .hero__role {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: var(--color-primary-light);
+    margin-bottom: 1.75rem;
+    animation: slideUp 0.8s ease 0.3s both;
+  }
+
+  .hero__role-prefix {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .hero__role-text {
+    font-weight: 500;
+  }
+
+  .hero__cursor {
+    animation: blink 1s step-end infinite;
+    color: var(--color-primary);
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .hero__bio {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--color-text-muted);
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+    animation: slideUp 0.8s ease 0.4s both;
+  }
+
+  .hero__bio strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    animation: slideUp 0.8s ease 0.5s both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    padding: 0.875rem 1.75rem;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all var(--transition);
+    border: none;
+    font-size: 0.95rem;
+    font-family: var(--font-sans);
+    text-decoration: none;
+  }
+
+  .btn--primary {
+    background: var(--gradient-primary);
+    color: #fff;
+  }
+
+  .btn--primary:hover {
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn--outline {
+    color: var(--color-text);
+    background: transparent;
+    border: 1.5px solid var(--color-border-hover);
+  }
+
+  .btn--outline:hover {
+    background: rgba(99, 102, 241, 0.08);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .hero__socials {
+    display: flex;
+    gap: 0.75rem;
+    animation: slideUp 0.8s ease 0.6s both;
+  }
+
+  .hero__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    transition: all var(--transition);
+  }
+
+  .hero__social-link:hover {
+    background: rgba(99, 102, 241, 0.12);
+    border-color: var(--color-primary);
+    color: var(--color-primary-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
+  }
+
+  /* Scroll hint */
+  .hero__scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: fadeIn 1s ease 2s both;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero__scroll-mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid rgba(99, 102, 241, 0.4);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+  }
+
+  .hero__scroll-dot {
+    width: 4px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-primary);
+    animation: scrollDot 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollDot {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(14px); opacity: 0; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>

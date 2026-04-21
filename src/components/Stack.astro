@@ -1,0 +1,219 @@
+---
+const categories = [
+  {
+    name: 'Frontend',
+    icon: '🖥️',
+    color: '#61dafb',
+    techs: [
+      { name: 'React', icon: 'react' },
+      { name: 'Next.js', icon: 'nextjs' },
+      { name: 'TypeScript', icon: 'typescript' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'Tailwind CSS', icon: 'tailwind' },
+    ],
+  },
+  {
+    name: 'Backend',
+    icon: '⚙️',
+    color: '#68d391',
+    techs: [
+      { name: 'Node.js', icon: 'nodejs' },
+      { name: 'Express', icon: 'express' },
+    ],
+  },
+  {
+    name: 'Mobile',
+    icon: '📱',
+    color: '#54c5f8',
+    techs: [
+      { name: 'Flutter', icon: 'flutter' },
+    ],
+  },
+  {
+    name: 'Base de Datos',
+    icon: '🗄️',
+    color: '#f6ad55',
+    techs: [
+      { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'SQL', icon: 'sql' },
+      { name: 'Firebase', icon: 'firebase' },
+    ],
+  },
+  {
+    name: 'DevOps & Herramientas',
+    icon: '🛠️',
+    color: '#b794f4',
+    techs: [
+      { name: 'Docker', icon: 'docker' },
+      { name: 'Git', icon: 'git' },
+      { name: 'GitHub', icon: 'github' },
+      { name: 'Notion', icon: 'notion' },
+      { name: 'ClickUp', icon: 'clickup' },
+      { name: 'Trello', icon: 'trello' },
+    ],
+  },
+];
+
+// SVG icons as strings (devicons CDN paths)
+const techIcons: Record<string, string> = {
+  react: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+  nextjs: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+  typescript: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+  javascript: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+  tailwind: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+  nodejs: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+  express: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg',
+  flutter: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg',
+  mongodb: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg',
+  sql: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
+  firebase: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg',
+  docker: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+  git: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+  github: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
+  notion: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/notion/notion-original.svg',
+  clickup: 'https://cdn.simpleicons.org/clickup/7B68EE',
+  trello: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/trello/trello-plain.svg',
+};
+---
+
+<section class="section" id="stack">
+  <div class="container">
+    <div class="stack__header reveal">
+      <span class="section-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+        Stack & Habilidades
+      </span>
+      <h2 class="section-title">
+        Tecnologías que <span class="gradient-text">domino</span>
+      </h2>
+      <p class="stack__subtitle">
+        Herramientas y lenguajes con los que construyo soluciones end-to-end.
+      </p>
+    </div>
+
+    <div class="stack__categories">
+      {categories.map((cat, ci) => (
+        <div class={`stack__category reveal reveal-delay-${(ci % 4) + 1}`}>
+          <div class="stack__category-header">
+            <span class="stack__category-icon">{cat.icon}</span>
+            <h3 class="stack__category-name">{cat.name}</h3>
+          </div>
+          <div class="stack__techs">
+            {cat.techs.map(tech => (
+              <div class="tech-chip" title={tech.name}>
+                <img
+                  src={techIcons[tech.icon]}
+                  alt={tech.name}
+                  class="tech-chip__icon"
+                  loading="lazy"
+                  width="24"
+                  height="24"
+                />
+                <span class="tech-chip__name">{tech.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack__header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .stack__subtitle {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    margin-top: 0.5rem;
+  }
+
+  .stack__categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .stack__category {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  }
+
+  .stack__category:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-3px);
+  }
+
+  .stack__category-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .stack__category-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .stack__category-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+  }
+
+  .stack__techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .tech-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.85rem;
+    transition: all var(--transition);
+    cursor: default;
+  }
+
+  .tech-chip:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: rgba(99, 102, 241, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15);
+  }
+
+  .tech-chip__icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    /* Invert GitHub and Notion icons to show on dark bg */
+  }
+
+  .tech-chip__name {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    transition: color var(--transition);
+  }
+
+  .tech-chip:hover .tech-chip__name {
+    color: var(--color-text);
+  }
+</style>
